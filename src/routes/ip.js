@@ -38,22 +38,25 @@ router.get("/ip", (req, res) => {
 
 /**
  * @openapi
- * /api/ip/text:
+ * /api/health:
  *   get:
- *     tags: [IP]
- *     summary: Get your IP address (plain text)
- *     description: "Useful from the command line: `curl http://localhost:3000/api/ip/text`"
+ *     tags: [Health]
+ *     summary: Health check
+ *     description: Returns 200 when the service is up. Use it for container or load balancer health checks.
  *     responses:
  *       200:
- *         description: Your IP address followed by a newline
+ *         description: The service is healthy
  *         content:
- *           text/plain:
+ *           application/json:
  *             schema:
- *               type: string
- *               example: "203.0.113.42"
+ *               $ref: '#/components/schemas/Health'
  */
-router.get("/ip/text", (req, res) => {
-  res.type("text/plain").send(getClientIp(req) + "\n");
+router.get("/health", (req, res) => {
+  res.json({
+    status: "ok",
+    uptime: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 /**
@@ -89,6 +92,19 @@ router.get("/info", (req, res) => {
  * @openapi
  * components:
  *   schemas:
+ *     Health:
+ *       type: object
+ *       properties:
+ *         status:
+ *           type: string
+ *           example: ok
+ *         uptime:
+ *           type: integer
+ *           description: Seconds since the server started
+ *           example: 42
+ *         timestamp:
+ *           type: string
+ *           format: date-time
  *     Ip:
  *       type: object
  *       properties:

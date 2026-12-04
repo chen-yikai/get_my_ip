@@ -12,7 +12,10 @@ const options = {
       description: "A tiny API that tells you the IP address you are connecting from.",
     },
     servers: [{ url: "/" }],
-    tags: [{ name: "IP", description: "Find out your IP address" }],
+    tags: [
+      { name: "IP", description: "Find out your IP address" },
+      { name: "Health", description: "Service health" },
+    ],
   },
   apis: [path.join(__dirname, "routes", "*.js")],
 };
