@@ -4,6 +4,16 @@
 
 本專案**刻意不提供 `Dockerfile`**——你的練習就是自己寫一個。
 
+## 畫面截圖
+
+**首頁（`/`）**
+
+![首頁：顯示你的 IP 與連線資訊](screenshots/home.png)
+
+**API 文件（`/docs`）**
+
+![Swagger UI API 文件](screenshots/docs.png)
+
 ## 功能
 
 | 路徑                 | 說明                                          |
@@ -41,6 +51,7 @@ npm start
 ├── package.json
 ├── public/
 │   └── index.html     # 在 / 提供的網頁
+├── screenshots/       # README 使用的截圖
 └── src/
     ├── server.js      # Express 應用程式：網頁、API、Swagger UI
     ├── swagger.js     # swagger-jsdoc 設定（產生 OpenAPI 規格）
