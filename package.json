@@ -1,0 +1,18 @@
+{
+  "name": "get-my-ip",
+  "version": "1.0.0",
+  "description": "A simple 'what is my IP' service with a web page, 3 API endpoints and Swagger docs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
