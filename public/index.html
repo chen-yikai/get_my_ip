@@ -45,6 +45,27 @@
     td { padding: 0.4rem 0; border-top: 1px solid #eaeef2; vertical-align: top; }
     td:first-child { color: #57606a; width: 40%; }
     td:last-child { word-break: break-all; }
+    .health {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #eaeef2;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .badge.ok { background: #dafbe1; color: #1a7f37; }
+    .badge.unhealthy { background: #ffebe9; color: #cf222e; }
+    #toggle-health.danger { border-color: #cf222e; color: #cf222e; }
     footer { margin-top: 1.5rem; font-size: 0.85rem; }
     a { color: #0969da; }
   </style>
@@ -58,6 +79,11 @@
     <table>
       <tbody id="details"></tbody>
     </table>
+
+    <section class="health">
+      <span>Health: <span id="health-badge" class="badge">…</span></span>
+      <button id="toggle-health" type="button" disabled>…</button>
+    </section>
 
     <footer>
       API: <code>/api/ip</code> · <code>/api/health</code> · <code>/api/info</code>
@@ -105,7 +131,33 @@
       setTimeout(() => (btn.textContent = "Copy"), 1500);
     });
 
+    // ---------- Health ----------
+    const badge = document.getElementById("health-badge");
+    const toggleBtn = document.getElementById("toggle-health");
+    let healthy = true;
+
+    function showHealth(data) {
+      healthy = data.status === "ok";
+      badge.textContent = healthy ? "Healthy" : "Unhealthy";
+      badge.className = "badge " + (healthy ? "ok" : "unhealthy");
+      toggleBtn.textContent = healthy ? "Make unhealthy" : "Make healthy";
+      toggleBtn.classList.toggle("danger", healthy);
+      toggleBtn.disabled = false;
+    }
+
+    async function loadHealth() {
+      const res = await fetch("/api/health"); // 200 or 503, both return JSON
+      showHealth(await res.json());
+    }
+
+    toggleBtn.addEventListener("click", async () => {
+      toggleBtn.disabled = true;
+      const res = await fetch(healthy ? "/api/health/fail" : "/api/health/recover", { method: "POST" });
+      showHealth(await res.json());
+    });
+
     load();
+    loadHealth().catch(console.error);
   </script>
 </body>
 </html>

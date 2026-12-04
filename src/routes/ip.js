@@ -38,29 +38,6 @@ router.get("/ip", (req, res) => {
 
 /**
  * @openapi
- * /api/health:
- *   get:
- *     tags: [Health]
- *     summary: Health check
- *     description: Returns 200 when the service is up. Use it for container or load balancer health checks.
- *     responses:
- *       200:
- *         description: The service is healthy
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Health'
- */
-router.get("/health", (req, res) => {
-  res.json({
-    status: "ok",
-    uptime: Math.round(process.uptime()),
-    timestamp: new Date().toISOString(),
-  });
-});
-
-/**
- * @openapi
  * /api/info:
  *   get:
  *     tags: [IP]
@@ -92,19 +69,6 @@ router.get("/info", (req, res) => {
  * @openapi
  * components:
  *   schemas:
- *     Health:
- *       type: object
- *       properties:
- *         status:
- *           type: string
- *           example: ok
- *         uptime:
- *           type: integer
- *           description: Seconds since the server started
- *           example: 42
- *         timestamp:
- *           type: string
- *           format: date-time
  *     Ip:
  *       type: object
  *       properties:

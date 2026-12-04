@@ -18,7 +18,9 @@
 | -------------------- | --------------------------------------------- |
 | `/`                  | 網頁，顯示你的 IP 與連線資訊                  |
 | `/api/ip`            | 以 JSON 回傳你的 IP：`{ "ip": "203.0.113.42" }` |
-| `/api/health`        | 健康檢查：`{ "status": "ok", ... }`           |
+| `/api/health`        | 健康檢查：正常時回傳 200，不健康時回傳 503    |
+| `/api/health/fail`   | `POST`：讓應用程式變成不健康（練習用）        |
+| `/api/health/recover`| `POST`：讓應用程式恢復健康                    |
 | `/api/info`          | IP、IP 版本、User-Agent、標頭、時間等資訊     |
 | `/docs`              | 互動式 API 文件（Swagger UI）                 |
 | `/docs/openapi.json` | 由 Swagger 產生的 OpenAPI 3 規格              |
@@ -54,7 +56,8 @@ npm start
     ├── server.js      # Express 應用程式：網頁、API、Swagger UI
     ├── swagger.js     # swagger-jsdoc 設定（產生 OpenAPI 規格）
     └── routes/
-        └── ip.js      # API 路由，以 @openapi 註解撰寫文件
+        ├── ip.js      # IP 相關 API 路由，以 @openapi 註解撰寫文件
+        └── health.js  # 健康檢查 API 路由
 ```
 
 ## API 文件
@@ -89,3 +92,14 @@ curl http://localhost:3000/api/health
 
 > 注意：在自己電腦上的 Docker 中執行時，你通常會看到 Docker bridge 閘道的 IP
 > （例如 `172.17.0.1`），而不是你的公開 IP。這是正常的——那是容器所看到的請求來源位址。
+
+### 測試 HEALTHCHECK
+
+加入 `HEALTHCHECK` 後，可以模擬應用程式故障，觀察 Docker 如何回報：
+
+1. 啟動容器後，執行 `docker ps`，狀態應顯示 `(healthy)`。
+2. 在網頁上按下 **Make unhealthy** 按鈕（或執行 `curl -X POST http://localhost:3000/api/health/fail`）。
+3. 等待幾次檢查失敗後，再執行 `docker ps`，狀態會變成 `(unhealthy)`。
+4. 按下 **Make healthy**（或 `curl -X POST http://localhost:3000/api/health/recover`），狀態會恢復為 `(healthy)`。
+
+> 提示：單純使用 `docker run` 時，Docker 只會**回報**不健康，不會自動重新啟動容器。

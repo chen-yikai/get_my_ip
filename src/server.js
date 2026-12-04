@@ -3,6 +3,7 @@ const express = require("express");
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./swagger");
 const ipRoutes = require("./routes/ip");
+const healthRoutes = require("./routes/health");
 
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
@@ -17,6 +18,7 @@ app.set("trust proxy", process.env.TRUST_PROXY !== "false");
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 // ---------- API ----------
+app.use("/api/health", healthRoutes);
 app.use("/api", ipRoutes);
 
 // ---------- API docs (Swagger) ----------
